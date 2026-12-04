@@ -54,11 +54,19 @@ MAX_CHARS = 280
 
 
 def validate(text):
-    """Check the assembled entry against the gate."""
-    if not text.strip():
+    """Check the assembled entry against the gate.
+
+    The gate has two parts: the entry must carry actual words (not
+    just white space) and it must fit the 1-280 character window.
+    Both are checked against locals computed up front so the failure
+    messages can quote the exact length that tripped the limit.
+    """
+    stripped = text.strip()
+    length = len(text)
+    if not stripped:
         raise SystemExit("entry must not be only white space")
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise SystemExit("entry must be 1-280 characters, got %d" % len(text))
+    if length < 1 or length > MAX_CHARS:
+        raise SystemExit("entry must be 1-280 characters, got %d" % length)
 
 
 def main():
